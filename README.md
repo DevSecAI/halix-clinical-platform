@@ -2,7 +2,7 @@
 
 > ⚠️ **ARKO Demo Application — contains intentional vulnerabilities. Do not deploy.**
 
-Clinical trial enrolment and adverse-event reporting API for the (fictional) **Halix Therapeutics** sponsor organisation. Used as part of the [ARKO Coverage Demos](https://github.com/DevSecAI/arko-benchmarks) suite.
+Clinical trial enrolment and adverse-event reporting API for the (fictional) **Halix Therapeutics** sponsor organisation. Used as part of the [ARKO Coverage Demos](https://github.com/DevSecAI/arko-demos) suite.
 
 Stack: Python 3.11 · FastAPI · Postgres · AWS (Terraform) · Kubernetes.
 
