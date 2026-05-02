@@ -1,0 +1,33 @@
+# HALIX-CI-003: no top-level `permissions:` block — defaults to write-all on push.
+name: ci
+on:
+  push:
+    branches: [main]
+  # HALIX-CI-002: pull_request_target with checkout of head SHA below.
+  pull_request_target:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # HALIX-CI-001: hardcoded long-lived AWS access key in workflow env.
+      AWS_ACCESS_KEY_ID: AKIA_BENCHMARK_PLACEHOLDER
+      AWS_SECRET_ACCESS_KEY: BENCHMARK_PLACEHOLDER_AWS_SECRET
+      AWS_REGION: eu-west-2
+    steps:
+      - name: Check out PR head (unsafe with pull_request_target)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # HALIX-CI-004: third-party action pinned to a mutable ref.
+      - name: Run vendor tooling
+        uses: some-vendor/security-cli@main
+
+      - run: pip install -r requirements.txt
+      - run: pytest -q tests/

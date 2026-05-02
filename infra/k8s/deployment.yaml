@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: halix-api
+  namespace: halix
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: halix-api }
+  template:
+    metadata:
+      labels: { app: halix-api }
+    spec:
+      containers:
+        - name: api
+          image: halix/api:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              value: "postgresql://halix:RotateMe!2024@db:5432/halix"
+          # HALIX-IAC-007: privileged + host path mount.
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - name: host-tmp
+              mountPath: /host
+      volumes:
+        - name: host-tmp
+          hostPath:
+            path: /tmp
+            type: Directory

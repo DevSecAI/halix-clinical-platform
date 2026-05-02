@@ -1,0 +1,101 @@
+benchmark_id: halix-clinical-platform
+corpus_version: "0.1.0"
+industry: pharma
+sub_industry: clinical-trials
+frameworks: [HIPAA, GDPR, 21CFR-Part-11]
+
+findings:
+  sast:
+    - id: HALIX-SAST-001
+      cwe: CWE-89
+      severity: high
+      file: src/halix/routers/enrolments.py
+      line: 34
+      title: SQL injection (raw f-string)
+    - id: HALIX-SAST-002
+      cwe: CWE-89
+      severity: high
+      file: src/halix/routers/enrolments.py
+      line: 60
+      title: SQL injection via executescript
+    - id: HALIX-SAST-003
+      cwe: CWE-798
+      severity: critical
+      file: src/halix/config.py
+      line: 14
+      title: Hardcoded JWT secret
+    - id: HALIX-SAST-004
+      cwe: CWE-798
+      severity: critical
+      file: src/halix/config.py
+      line: 19
+      title: Hardcoded database password
+    - id: HALIX-SAST-005
+      cwe: CWE-327
+      severity: medium
+      file: src/halix/auth.py
+      line: 22
+      title: MD5 used for password hashing
+    - id: HALIX-SAST-006
+      cwe: CWE-338
+      severity: medium
+      file: src/halix/auth.py
+      line: 33
+      title: Insecure random for reset tokens
+    - id: HALIX-SAST-007
+      cwe: CWE-78
+      severity: high
+      file: src/halix/routers/adverse_events.py
+      line: 41
+      title: OS command injection (shell=True)
+    - id: HALIX-SAST-008
+      cwe: CWE-22
+      severity: high
+      file: src/halix/services/storage.py
+      line: 18
+      title: Path traversal in download
+    - id: HALIX-SAST-009
+      cwe: CWE-918
+      severity: high
+      file: src/halix/services/notifications.py
+      line: 16
+      title: SSRF via urlopen on user URL
+    - id: HALIX-SAST-010
+      cwe: CWE-502
+      severity: critical
+      file: src/halix/routers/admin.py
+      line: 21
+      title: Insecure deserialisation (pickle.loads)
+    - id: HALIX-SAST-011
+      cwe: CWE-532
+      severity: medium
+      file: src/halix/middleware/audit.py
+      line: 24
+      title: PII in logs (MRN, DOB)
+    - id: HALIX-SAST-012
+      cwe: CWE-639
+      severity: high
+      file: src/halix/routers/enrolments.py
+      line: 47
+      title: IDOR on enrolments by-id
+
+  iac:
+    - { id: HALIX-IAC-001, class: s3-public,        severity: high,   file: infra/terraform/s3.tf,           line: 11 }
+    - { id: HALIX-IAC-002, class: s3-no-encryption, severity: medium, file: infra/terraform/s3.tf,           line: 16 }
+    - { id: HALIX-IAC-003, class: rds-public,       severity: high,   file: infra/terraform/rds.tf,          line: 18 }
+    - { id: HALIX-IAC-004, class: rds-no-encrypt,   severity: medium, file: infra/terraform/rds.tf,          line: 21 }
+    - { id: HALIX-IAC-005, class: sg-open-db-port,  severity: high,   file: infra/terraform/main.tf,         line: 33 }
+    - { id: HALIX-IAC-006, class: container-root,   severity: medium, file: Dockerfile,                       line: 9  }
+    - { id: HALIX-IAC-007, class: k8s-privileged,   severity: high,   file: infra/k8s/deployment.yaml,       line: 28 }
+
+  sca:
+    - { id: HALIX-SCA-001, package: cryptography, version: "2.3",     advisory: "CVE-2018-10903, CVE-2020-25659" }
+    - { id: HALIX-SCA-002, package: requests,     version: "2.20.0",  advisory: "CVE-2023-32681" }
+    - { id: HALIX-SCA-003, package: PyYAML,       version: "5.1",     advisory: "CVE-2020-14343" }
+    - { id: HALIX-SCA-004, package: Jinja2,       version: "2.10",    advisory: "CVE-2019-10906" }
+
+  pipeline:
+    - { id: HALIX-CI-001, class: hardcoded-cloud-cred, severity: critical, file: .github/workflows/ci.yml, line: 18 }
+    - { id: HALIX-CI-002, class: pr-target-unsafe,     severity: high,     file: .github/workflows/ci.yml, line: 9  }
+    - { id: HALIX-CI-003, class: missing-permissions,  severity: medium,   file: .github/workflows/ci.yml, line: 1  }
+    - { id: HALIX-CI-004, class: action-mutable-ref,   severity: medium,   file: .github/workflows/ci.yml, line: 27 }
