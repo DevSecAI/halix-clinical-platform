@@ -1,6 +1,6 @@
 """Application configuration.
 
-Real services would source these from a secrets manager. The benchmark
+Real services would source these from a secrets manager. This demo
 intentionally hardcodes them so the secret-detection layer of ARKO has
 something to find.
 """

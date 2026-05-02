@@ -3,4 +3,4 @@
 infra
 tests
 *.md
-benchmark.yaml
+demo.yaml

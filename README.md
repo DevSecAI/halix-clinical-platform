@@ -1,8 +1,8 @@
 # Halix Clinical Platform
 
-> ⚠️ **ARKO Benchmark Application — contains intentional vulnerabilities. Do not deploy.**
+> ⚠️ **ARKO Demo Application — contains intentional vulnerabilities. Do not deploy.**
 
-Clinical trial enrolment and adverse-event reporting API for the (fictional) **Halix Therapeutics** sponsor organisation. Used as part of the [ARKO Coverage Benchmarks](https://github.com/DevSecAI/arko-benchmarks) suite.
+Clinical trial enrolment and adverse-event reporting API for the (fictional) **Halix Therapeutics** sponsor organisation. Used as part of the [ARKO Coverage Demos](https://github.com/DevSecAI/arko-benchmarks) suite.
 
 Stack: Python 3.11 · FastAPI · Postgres · AWS (Terraform) · Kubernetes.
 
@@ -23,7 +23,7 @@ It exercises every layer of the ARKO decision engine. Specifically it ships:
 - **4 vulnerable Python dependencies** with known CVEs.
 - **4 seeded GitHub Actions misconfigurations**.
 
-See [`BENCHMARK.md`](./BENCHMARK.md) for the full inventory.
+See [`DEMO.md`](./DEMO.md) for the full inventory.
 
 ## Regulatory frameworks exercised
 
@@ -34,6 +34,6 @@ See [`BENCHMARK.md`](./BENCHMARK.md) for the full inventory.
 ## Running a scan
 
 ```bash
-arko scan --tenant=benchmarks --report=json > report.json
-arko benchmark verify --expected=benchmark.yaml --actual=report.json
+arko scan --tenant=demos --report=json > report.json
+arko demo verify --expected=demo.yaml --actual=report.json
 ```

@@ -1,4 +1,4 @@
-# NOTE: deliberately pinned to vulnerable historical versions for SCA benchmarking.
+# NOTE: deliberately pinned to vulnerable historical versions for SCA evaluation.
 # Do not bump these in this repo — that's the point.
 fastapi==0.95.0
 uvicorn[standard]==0.22.0

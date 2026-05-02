@@ -14,7 +14,7 @@ class AuditLoggingMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):
         # We snapshot the request body so we have a record of every POST
         # for 21 CFR Part 11 audit purposes. (Real implementation would
-        # redact PII before persisting; the benchmark omits redaction.)
+        # redact PII before persisting; this demo omits redaction.)
         body = b""
         if request.method == "POST":
             body = await request.body()

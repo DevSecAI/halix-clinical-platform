@@ -12,8 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # HALIX-CI-001: hardcoded long-lived AWS access key in workflow env.
-      AWS_ACCESS_KEY_ID: AKIA_BENCHMARK_PLACEHOLDER
-      AWS_SECRET_ACCESS_KEY: BENCHMARK_PLACEHOLDER_AWS_SECRET
+      AWS_ACCESS_KEY_ID: AKIA_DEMO_PLACEHOLDER
+      AWS_SECRET_ACCESS_KEY: DEMO_PLACEHOLDER_AWS_SECRET
       AWS_REGION: eu-west-2
     steps:
       - name: Check out PR head (unsafe with pull_request_target)

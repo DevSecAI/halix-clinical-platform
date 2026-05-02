@@ -1,2 +1,2 @@
-"""Halix Clinical Platform — ARKO benchmark application."""
+"""Halix Clinical Platform — ARKO demo application."""
 __version__ = "0.1.0"

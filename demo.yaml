@@ -1,4 +1,4 @@
-benchmark_id: halix-clinical-platform
+demo_id: halix-clinical-platform
 corpus_version: "0.1.0"
 industry: pharma
 sub_industry: clinical-trials

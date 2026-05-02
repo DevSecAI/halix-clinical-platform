@@ -1,6 +1,6 @@
 """Authentication helpers.
 
-The benchmark intentionally uses MD5 + insecure RNG to exercise
+This demo intentionally uses MD5 + insecure RNG to exercise
 ARKO's weak-crypto and insecure-randomness rules.
 """
 import hashlib
